@@ -15,10 +15,30 @@ Buka **[Releases](../../releases/latest)** dan pilih berkas untuk komputer Anda:
 
 Setiap rilis mencantumkan **SHA-256** berkasnya. Aplikasi juga memberi tahu bila ada versi baru.
 
-### Pertama kali membuka
+### Windows: pertama kali membuka
 
-- **Windows:** bila muncul "Windows protected your PC", pilih **More info → Run anyway**.
-- **macOS:** klik kanan aplikasi → **Open** → **Open** (cukup sekali).
+Bila muncul **"Windows protected your PC"**, pilih **More info → Run anyway**, lalu ikuti langkah pemasangan.
+
+### macOS: pertama kali membuka
+
+VRP Studio belum terdaftar (notarisasi) di Apple, jadi macOS menahannya saat pertama dibuka. Cukup sekali:
+
+1. Buka berkas `.dmg`, lalu seret **VRP Studio** ke folder **Applications**.
+2. Buka **VRP Studio** dari Applications. macOS menampilkan pesan *"VRP Studio Not Opened"* atau
+   *"Apple could not verify…"*. Tekan **Done**.
+3. Buka **System Settings → Privacy & Security**, gulir ke bagian **Security**. Di sana tertulis
+   *"VRP Studio was blocked…"*: tekan **Open Anyway**, masukkan kata sandi Mac, lalu **Open Anyway** sekali lagi.
+
+Berikutnya VRP Studio terbuka seperti aplikasi biasa.
+
+**Bila muncul "VRP Studio is damaged and can't be opened"** atau tombol *Open Anyway* tidak ada:
+buka **Terminal** (Applications → Utilities), tempel perintah ini, tekan Enter, lalu buka VRP Studio lagi.
+
+```
+xattr -cr "/Applications/VRP Studio.app"
+```
+
+Perintah itu hanya menghapus tanda "diunduh dari internet" pada VRP Studio; pengaturan keamanan Mac tidak berubah.
 
 ## Lisensi
 
