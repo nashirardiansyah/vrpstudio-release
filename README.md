@@ -49,8 +49,6 @@ Edisi **Education** (gratis untuk mahasiswa, dosen, dan peneliti) dan **Komersia
 **[portal lisensi VRP Studio](https://script.google.com/macros/s/AKfycbylTisCOSh4xI765LPgD5bo899VeACO_rBjnaGRdEMnlbtxq_4ss8jKtKVy7yusYw0oxQ/exec)**.
 Ketentuan lengkap ada di aplikasi: menu **Tentang › Lisensi & Hak Cipta**.
 
-Coba dulu tanpa memasang apa pun: [pratinjau web VRP Studio](https://claude.ai/artifact/98ttZzVP4Wmxf732jbERxE).
-
 ## Peta jalan
 
 Aplikasi dapat mengunduh peta jalan per pulau (data © OpenStreetMap contributors, ODbL 1.0) untuk menghitung jarak
