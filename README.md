@@ -3,6 +3,8 @@
 **VRP Studio** adalah aplikasi desktop untuk merencanakan rute kendaraan (VRP): pengiriman ke pelanggan di peta asli,
 picking di gudang, dan uji algoritma. Repo ini hanya berisi **installer**; kode sumbernya tidak dibagikan.
 
+🌐 **Situs:** https://nashirardiansyah.github.io/vrpstudio-release/ — apa itu VRP Studio, fitur, edisi, dan unduhan.
+
 ## Unduh
 
 Buka **[Releases](../../releases/latest)** dan pilih berkas untuk komputer Anda:

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRP Studio — rencanakan rute kendaraan tanpa coding</title>
+<meta name="description" content="VRP Studio: aplikasi desktop Windows & macOS untuk merencanakan rute pengiriman, picking gudang, dan uji algoritma VRP tanpa coding.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{--ink:#1F2A3D;--mute:#5B6679;--pri:#2F5597;--pri2:#4C6FA8;--run:#B8501A;--bg:#F4F7FB;--line:#DCE3EE;--ok:#2F6B45}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,Roboto,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--pri)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:7px}
+nav{display:flex;gap:18px;margin-left:auto;font-size:14.5px}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--pri)}
+.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font:600 13px inherit;cursor:pointer;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;font-weight:600;text-decoration:none;border:1.5px solid transparent}
+.btn.pri{background:var(--run);color:#fff}
+.btn.pri:hover{background:#9C4214}
+.btn.sec{border-color:var(--pri);color:var(--pri);background:#fff}
+.btn.sec:hover{background:#EEF3FA}
+.hero{background:linear-gradient(180deg,#EEF3FA,#fff);padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.hero h1{font-size:40px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+.hero p.lead{font-size:18px;color:var(--mute);margin:0 0 24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:12px;color:var(--mute);font-size:13.5px}
+.shot{border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 36px rgba(31,42,61,.14);overflow:hidden;background:#fff}
+section{padding:56px 0}
+section.alt{background:var(--bg)}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 28px;max-width:720px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:10px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:#E6EDF8;color:var(--pri)}
+.steps{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 24px;padding:0;list-style:none}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px}
+.steps li.run{background:var(--run);border-color:var(--run);color:#fff}
+.steps .ar{border:0;background:none;padding:0;color:var(--mute)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-bottom:48px}
+.feat:last-child{margin-bottom:0}
+.feat.rev .txt{order:2}
+.feat h3{font-size:21px;margin:0 0 8px}
+.feat p,.feat li{color:var(--mute);font-size:15.5px}
+.feat ul{padding-left:20px;margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.chip b{color:var(--pri);font-weight:600;margin-right:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#F3F6FB;font-size:14px}
+tr:last-child td{border-bottom:0}
+td.y{color:var(--ok);font-weight:600}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dl .card{display:flex;flex-direction:column;gap:10px}
+.dl .card .btn{align-self:flex-start}
+.note{font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:860px){
+  .hero .wrap,.feat,.dl{grid-template-columns:1fr}
+  .feat.rev .txt{order:0}
+  .grid3{grid-template-columns:1fr}
+  .hero h1{font-size:31px}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon.png" alt="">VRP Studio</a>
+    <nav>
+      <a href="#apa" data-en="What it is">Apa itu</a>
+      <a href="#fitur" data-en="Features">Fitur</a>
+      <a href="#edisi" data-en="Editions">Edisi</a>
+      <a href="#unduh" data-en="Download">Unduh</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Bahasa / Language">EN</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-en="Plan vehicle routes without coding">Rencanakan rute kendaraan tanpa coding</h1>
+      <p class="lead" data-en="VRP Studio is a desktop app for Windows and macOS that builds delivery routes on real maps, picking routes in warehouses, and lets you test VRP algorithms against benchmarks — from an Excel-like table and a map.">VRP Studio adalah aplikasi desktop Windows dan macOS untuk menyusun rute pengiriman di peta asli, rute picking di gudang, dan menguji algoritma VRP terhadap benchmark — cukup dari tabel mirip Excel dan peta.</p>
+      <div class="cta">
+        <a class="btn pri" href="#unduh" data-en="Download free">Unduh gratis</a>
+        <a class="btn sec" href="https://claude.ai/artifact/98ttZzVP4Wmxf732jbERxE" target="_blank" rel="noopener" data-en="Try in the browser">Coba di browser</a>
+      </div>
+      <small data-en="Free Demo edition without registration · Free Education edition for students, lecturers and researchers.">Edisi Demo gratis tanpa daftar · Edisi Education gratis untuk mahasiswa, dosen, dan peneliti.</small>
+    </div>
+    <div class="shot"><img src="assets/hasil_gudang.jpg" alt="Hasil rute picking di peta gudang VRP Studio" width="1440" height="900"></div>
+  </div>
+</div>
+
+<section id="apa">
+  <div class="wrap">
+    <h2 data-en="One app, three kinds of maps">Satu aplikasi, tiga jenis peta</h2>
+    <p class="sub" data-en="Pick what you want to plan. Columns, rules and an example are prepared for you, then you replace the example with your own data.">Pilih yang mau direncanakan. Kolom, aturan, dan contoh disiapkan otomatis, lalu contohnya Anda ganti dengan data sendiri.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <h3 data-en="Real map">Peta asli</h3>
+        <p data-en="Customers from addresses or GPS coordinates. Distances from road maps (offline per island), OpenRouteService or Google. For deliveries, pickups and sales visits.">Pelanggan dari alamat atau koordinat GPS. Jarak dari peta jalan (offline per pulau), OpenRouteService, atau Google. Untuk pengiriman, penjemputan, dan kunjungan sales.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/></svg></div>
+        <h3 data-en="Custom map (warehouse / factory)">Peta buatan (gudang/pabrik)</h3>
+        <p data-en="Draw aisles, racks, one-way paths and docks, or start from a template. Distances follow the aisles. Compared with S-shape and other picking rules.">Gambar lorong, rak, jalur satu arah, dan dock, atau mulai dari template. Jarak mengikuti lorong. Dibandingkan dengan aturan picking S-shape dan lainnya.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="1.6"/><circle cx="14" cy="9" r="1.6"/><circle cx="18" cy="15" r="1.6"/></svg></div>
+        <h3 data-en="2D Cartesian map">Peta 2D Kartesian</h3>
+        <p data-en="x, y points without a map — for learning, coursework and algorithm testing. Built-in benchmarks (CVRPLIB, Solomon, Cordeau, Li &amp; Lim, DIMACS IRP, …) with the gap to the best known solution.">Titik x, y tanpa peta — untuk belajar, tugas kuliah, dan uji algoritma. Benchmark bawaan (CVRPLIB, Solomon, Cordeau, Li &amp; Lim, DIMACS IRP, …) dengan selisih terhadap solusi terbaik yang diketahui.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="fitur">
+  <div class="wrap">
+    <h2 data-en="How you work">Cara kerjanya</h2>
+    <ul class="steps">
+      <li data-en="① Delivery rules">① Aturan Pengantaran</li><li class="ar">→</li>
+      <li data-en="② Map">② Peta</li><li class="ar">→</li>
+      <li data-en="③ Data">③ Data</li><li class="ar">→</li>
+      <li data-en="Check">Periksa</li><li class="ar">→</li>
+      <li class="run" data-en="Build routes">Buat rute</li>
+    </ul>
+
+    <div class="feat">
+      <div class="txt">
+        <h3 data-en="An Excel-like data table">Tabel data mirip Excel</h3>
+        <p data-en="Select cell ranges, copy and paste to and from Excel, right-click for row actions, sort, filter, find &amp; replace. Projects are saved as Excel files you can keep editing in Excel.">Pilih rentang sel, salin-tempel dari dan ke Excel, klik kanan untuk aksi baris, urut, saring, cari &amp; ganti. Proyek disimpan sebagai file Excel yang bisa terus diedit di Excel.</p>
+        <ul>
+          <li data-en="Import preview: recognised sheets and columns, problem cells, a map of the points">Pratinjau impor: lembar dan kolom yang dikenali, sel bermasalah, sebaran titik</li>
+          <li data-en="Cost columns with thousand separators; time pickers for time windows">Kolom biaya dengan pemisah ribuan; pemilih jam untuk jam terima</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/data.jpg" alt="Tabel data dengan pilihan rentang dan menu klik kanan" loading="lazy" width="1440" height="900"></div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <h3 data-en="Check first, then build routes">Periksa dulu, baru buat rute</h3>
+        <p data-en="Check validates the data, finds conditions that make a feasible plan impossible (fleet capacity, unreachable time windows, …), runs a 1-second trial and suggests a computing time. Build routes unlocks only after the check passes.">Periksa memvalidasi data, menemukan kondisi yang membuat rencana pasti tidak layak (kapasitas armada, jam terima yang tidak terkejar, …), menjalankan uji cepat 1 detik, dan menyarankan waktu hitung. Buat rute baru terbuka setelah pemeriksaan lolos.</p>
+        <ul>
+          <li data-en="“Go to data” jumps straight to the problem cell">“Ke data” langsung membuka sel yang bermasalah</li>
+          <li data-en="Results that still break a rule are marked clearly, on the map and in the report">Hasil yang masih melanggar aturan ditandai jelas, di peta dan di laporan</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/periksa.jpg" alt="Jendela Hasil pemeriksaan" loading="lazy" width="1440" height="900"></div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <h3 data-en="Rules for real operations">Aturan untuk operasi nyata</h3>
+        <p data-en="Turn on the rules that apply; the solver handles them together.">Nyalakan aturan yang berlaku; solver menangani semuanya sekaligus.</p>
+        <div class="chips" style="margin-top:12px">
+          <span class="chip"><b>CVRP</b><span data-en="load capacity">batas muatan</span></span>
+          <span class="chip"><b>TW</b><span data-en="time windows">jam terima</span></span>
+          <span class="chip"><b>HF</b><span data-en="mixed fleet &amp; cost">armada campuran &amp; biaya</span></span>
+          <span class="chip"><b>MD</b><span data-en="multi-depot">multi-depot</span></span>
+          <span class="chip"><b>O</b><span data-en="open routes">rute terbuka</span></span>
+          <span class="chip"><b>PD</b><span data-en="paired pickup–delivery">pickup–delivery berpasangan</span></span>
+          <span class="chip"><b>B</b><span data-en="backhaul">backhaul</span></span>
+          <span class="chip"><b>SPD</b><span data-en="simultaneous pickup &amp; delivery">ambil-antar simultan</span></span>
+          <span class="chip"><b>MT</b><span data-en="multi-trip">multi-trip</span></span>
+          <span class="chip"><b>DL</b><span data-en="route duration/distance limits">batas durasi/jarak rute</span></span>
+          <span class="chip"><b>SC</b><span data-en="vehicle compatibility">kompatibilitas kendaraan</span></span>
+          <span class="chip"><b>ST</b><span data-en="service time">waktu layanan</span></span>
+          <span class="chip"><b>IRP</b><span data-en="multi-day inventory routing">multi-periode persediaan</span></span>
+          <span class="chip"><span data-en="own distance table">tabel jarak sendiri</span></span>
+        </div>
+        <p style="margin-top:12px" data-en="Goals: lowest cost, shortest distance, fewest vehicles, or shortest working time.">Tujuan: biaya paling hemat, jarak paling pendek, kendaraan sesedikit mungkin, atau waktu kerja paling singkat.</p>
+      </div>
+      <div class="shot"><img src="assets/denah.jpg" alt="Editor denah gudang" loading="lazy" width="1440" height="900"></div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <h3 data-en="Results you can trust and share">Hasil yang bisa dipercaya dan dibagikan</h3>
+        <p data-en="Route table, map, convergence chart, a PDF report and Excel export. Every solver step is documented with pseudocode and references in “Model &amp; algorithms”, and benchmarks show how close the result is to the best known solution.">Tabel rute, peta, grafik konvergensi, laporan PDF, dan ekspor Excel. Setiap langkah solver didokumentasikan dengan pseudocode dan rujukan di “Model &amp; algoritma”, dan benchmark menunjukkan seberapa dekat hasil dengan solusi terbaik yang diketahui.</p>
+        <ul>
+          <li data-en="Guided tours and story mode with characters, in Indonesian and English">Tur terpandu dan mode cerita bertokoh, dalam bahasa Indonesia dan Inggris</li>
+          <li data-en="Save scenarios and compare them">Simpan skenario dan bandingkan</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/hasil_2d.jpg" alt="Hasil benchmark E-n22-k4 dengan selisih 0% terhadap BKS" loading="lazy" width="1440" height="900"></div>
+    </div>
+  </div>
+</section>
+
+<section id="edisi">
+  <div class="wrap">
+    <h2 data-en="Editions">Edisi</h2>
+    <p class="sub" data-en="Without a key the app runs as Demo. Education and Commercial are requested through the VRP Studio licence portal; the key is pasted in the app (Licence).">Tanpa kunci, aplikasi berjalan sebagai Demo. Education dan Komersial diajukan lewat portal lisensi VRP Studio; kuncinya ditempel di aplikasi (Lisensi).</p>
+    <table>
+      <thead><tr><th></th><th>Demo</th><th>Education</th><th data-en="Commercial">Komersial</th></tr></thead>
+      <tbody>
+        <tr><th data-en="For">Untuk</th><td data-en="trying it out">mencoba</td><td data-en="students, lecturers, researchers (non-commercial)">mahasiswa, dosen, peneliti (non-komersial)</td><td data-en="companies, consultants, individuals">perusahaan, konsultan, pribadi</td></tr>
+        <tr><th data-en="Price">Biaya</th><td data-en="free, no registration">gratis, tanpa daftar</td><td data-en="free, 1 year (renewable)">gratis, 1 tahun (bisa diperpanjang)</td><td data-en="monthly or yearly package">paket bulanan atau tahunan</td></tr>
+        <tr><th data-en="Data size">Ukuran data</th><td data-en="30 points, 3 vehicles">30 titik, 3 kendaraan</td><td data-en="200 points, any number of vehicles">200 titik, kendaraan bebas</td><td data-en="no limit">tanpa batas</td></tr>
+        <tr><th data-en="Excel export">Ekspor Excel</th><td>—</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><th data-en="Report">Laporan</th><td data-en="with watermark">dengan tanda air</td><td data-en="no watermark">tanpa tanda air</td><td data-en="no watermark">tanpa tanda air</td></tr>
+        <tr><th data-en="Devices">Perangkat</th><td data-en="any">bebas</td><td>1</td><td>2</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px" data-en="Built-in examples and benchmarks can always be computed in full, even in Demo. Saving projects is allowed in every edition.">Contoh dan benchmark bawaan selalu bisa dihitung penuh, juga di Demo. Menyimpan proyek boleh di semua edisi.</p>
+    <p style="margin-top:20px"><a class="btn pri" id="portal" href="https://script.google.com/macros/s/AKfycbylTisCOSh4xI765LPgD5bo899VeACO_rBjnaGRdEMnlbtxq_4ss8jKtKVy7yusYw0oxQ/exec" target="_blank" rel="noopener" data-en="Get a licence">Dapatkan lisensi</a></p>
+  </div>
+</section>
+
+<section class="alt" id="unduh">
+  <div class="wrap">
+    <h2 data-en="Download">Unduh</h2>
+    <p class="sub" id="rel" data-en="Latest version: checking…">Versi terbaru: memeriksa…</p>
+    <div class="dl">
+      <div class="card">
+        <h3>Windows 10/11 (64-bit)</h3>
+        <a class="btn pri" id="dl-win" href="https://github.com/nashirardiansyah/vrpstudio-release/releases/latest" data-en="Download for Windows">Unduh untuk Windows</a>
+        <p class="note" data-en="If “Windows protected your PC” appears, choose More info → Run anyway.">Bila muncul “Windows protected your PC”, pilih More info → Run anyway.</p>
+      </div>
+      <div class="card">
+        <h3>macOS (Apple Silicon M1–M4)</h3>
+        <a class="btn pri" id="dl-mac" href="https://github.com/nashirardiansyah/vrpstudio-release/releases/latest" data-en="Download for macOS">Unduh untuk macOS</a>
+        <p class="note" data-en="First launch: open it once, then System Settings → Privacy &amp; Security → Open Anyway. Steps in the release README.">Pertama kali: buka sekali, lalu System Settings → Privacy &amp; Security → Open Anyway. Langkahnya ada di README rilis.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px"><span data-en="Every release lists the SHA-256 of its files, and the app tells you when a new version is out.">Setiap rilis mencantumkan SHA-256 berkasnya, dan aplikasi memberi tahu bila ada versi baru.</span>
+      <a href="https://github.com/nashirardiansyah/vrpstudio-release#readme" data-en="Installation steps">Langkah pemasangan</a> ·
+      <a href="https://github.com/nashirardiansyah/vrpstudio-release/releases" data-en="All releases">Semua rilis</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Muhammad Nashir Ardiansyah · <span data-en="All rights reserved.">Hak cipta dilindungi undang-undang.</span></span>
+    <span><span data-en="Road data">Data jalan</span> © OpenStreetMap contributors (ODbL) ·
+      <a href="https://script.google.com/macros/s/AKfycbylTisCOSh4xI765LPgD5bo899VeACO_rBjnaGRdEMnlbtxq_4ss8jKtKVy7yusYw0oxQ/exec" target="_blank" rel="noopener" data-en="Licence portal">Portal lisensi</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Bahasa: ?lang=en atau tombol EN/ID; teks Indonesia disimpan dari halaman, teks Inggris dari data-en.
+  var els = [].slice.call(document.querySelectorAll("[data-en]"));
+  els.forEach(function (e) { e.dataset.id = e.innerHTML; });
+  var lang = "id";
+  function apply(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    els.forEach(function (e) { e.innerHTML = l === "en" ? e.dataset.en : e.dataset.id; });
+    document.getElementById("lang").textContent = l === "en" ? "ID" : "EN";
+    relText();
+  }
+  document.getElementById("lang").addEventListener("click", function () { apply(lang === "en" ? "id" : "en"); });
+
+  // Rilis terbaru dari GitHub: tautan langsung ke installer bila ada.
+  var rel = null;
+  function relText() {
+    var p = document.getElementById("rel");
+    if (!rel) return;
+    var d = new Date(rel.published_at).toLocaleDateString(lang === "en" ? "en-GB" : "id-ID", {day: "numeric", month: "long", year: "numeric"});
+    p.textContent = (lang === "en" ? "Latest version: " : "Versi terbaru: ") + rel.tag_name.replace(/^v/, "") + " (" + d + ")";
+  }
+  fetch("https://api.github.com/repos/nashirardiansyah/vrpstudio-release/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.tag_name) throw 0;
+      rel = j;
+      (j.assets || []).forEach(function (a) {
+        if (/setup\.exe$/i.test(a.name)) document.getElementById("dl-win").href = a.browser_download_url;
+        if (/mac_arm64\.dmg$/i.test(a.name)) document.getElementById("dl-mac").href = a.browser_download_url;
+      });
+      relText();
+    })
+    .catch(function () {
+      var p = document.getElementById("rel");
+      p.dataset.id = 'Unduh dari <a href="https://github.com/nashirardiansyah/vrpstudio-release/releases/latest">halaman rilis</a>.';
+      p.dataset.en = 'Download from the <a href="https://github.com/nashirardiansyah/vrpstudio-release/releases/latest">releases page</a>.';
+      p.innerHTML = lang === "en" ? p.dataset.en : p.dataset.id;
+    });
+
+  if (/[?&]lang=en\b/.test(location.search)) apply("en");
+})();
+</script>
+</body>
+</html>
